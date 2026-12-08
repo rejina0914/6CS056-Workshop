@@ -9,6 +9,7 @@ use Illuminate\Support\Facades\Gate;
 
 class CourseController extends Controller
 {
+    // Display all courses
     public function index(Request $request)
     {
         $courses = $request->user()->role === "admin"
@@ -20,11 +21,32 @@ class CourseController extends Controller
         ]);
     }
 
+    // Search courses
+    public function search(Request $request)
+    {
+        $search = trim($request->input('search', ''));
+
+        // Admin can search all courses
+        // Other users can search only their own courses
+        $query = $request->user()->role === "admin"
+            ? Course::query()
+            : $request->user()->courses();
+
+        $courses = $query
+            ->where('name', 'like', '%' . $search . '%')
+            ->latest()
+            ->get();
+
+        return response()->json($courses);
+    }
+
+    // Show course creation form
     public function create()
     {
         return view('course.create');
     }
 
+    // Store a new course
     public function store(Request $request)
     {
         $validated = $request->validate($this->rules());
@@ -36,6 +58,7 @@ class CourseController extends Controller
             ->with('success', "Course {$course->name} created successfully!");
     }
 
+    // Display a single course
     public function show(Course $course)
     {
         Gate::authorize('manage-course', $course);
@@ -45,6 +68,7 @@ class CourseController extends Controller
         ]);
     }
 
+    // Show course editing form
     public function edit(Course $course)
     {
         Gate::authorize('manage-course', $course);
@@ -54,6 +78,7 @@ class CourseController extends Controller
         ]);
     }
 
+    // Update an existing course
     public function update(Request $request, Course $course)
     {
         Gate::authorize('manage-course', $course);
@@ -67,6 +92,7 @@ class CourseController extends Controller
             ->with('success', 'Course updated successfully!');
     }
 
+    // Delete a course
     public function destroy(Course $course)
     {
         Gate::authorize('manage-course', $course);
@@ -78,6 +104,7 @@ class CourseController extends Controller
             ->with('success', 'Course deleted successfully!');
     }
 
+    // Validation rules
     private function rules(): array
     {
         return [
