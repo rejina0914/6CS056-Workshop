@@ -1,26 +1,49 @@
 <x-layouts.app title="Login">
-    <h1>Login</h1>
 
-    <form action="{{ route('login.submit') }}" method="POST">
-        @csrf
+    <div class="mx-auto mt-8 max-w-md rounded-lg border border-gray-200 bg-white p-6 shadow-md sm:p-8">
 
-        <x-form-input
-            name="email"
-            label="Email"
-            type="email"
-        />
+        <h1 class="mb-2 text-center text-3xl font-bold text-gray-800">
+            Login
+        </h1>
 
-        <x-form-input
-            name="password"
-            label="Password"
-            type="password"
-        />
+        <p class="mb-6 text-center text-gray-500">
+            Sign in to your Training Institute account.
+        </p>
 
-        <button type="submit" class="btn">Login</button>
-    </form>
+        <form action="{{ route('login.submit') }}" method="POST">
+            @csrf
 
-    <p>
-        Don't have an account?
-        <a href="{{ route('register') }}">Register</a>
-    </p>
+            <x-form-input
+                name="email"
+                label="Email"
+                type="email"
+                autocomplete="email"
+            />
+
+            <x-form-input
+                name="password"
+                label="Password"
+                type="password"
+                autocomplete="current-password"
+            />
+
+            <button
+                type="submit"
+                class="mt-2 w-full rounded-md bg-blue-600 px-4 py-2 font-medium text-white hover:bg-blue-700 transition"
+            >
+                Login
+            </button>
+        </form>
+
+        <p class="mt-6 text-center text-sm text-gray-600">
+            Don't have an account?
+
+            <a href="{{ route('register') }}"
+               class="font-medium text-blue-600 hover:underline">
+                Register
+            </a>
+        </p>
+
+    </div>
+
 </x-layouts.app>

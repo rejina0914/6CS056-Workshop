@@ -1,15 +1,23 @@
 <x-layouts.app title="Students">
 
-    <h1>Students</h1>
+    <div class="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
 
-    <a href="{{ route('students.create') }}" class="btn">
-        Create Student
-    </a>
+        <h1 class="text-3xl font-bold text-gray-800">
+            Students
+        </h1>
+
+        <a href="{{ route('students.create') }}"
+           class="inline-block rounded-md bg-blue-600 px-5 py-2 text-center font-medium text-white hover:bg-blue-700 transition">
+            Create Student
+        </a>
+
+    </div>
 
     <!-- Student Search -->
-    <div class="form-group" style="margin-top: 20px; margin-bottom: 20px;">
+    <div class="mb-6">
 
-        <label for="student-search" style="display: block; margin-bottom: 8px;">
+        <label for="student-search"
+               class="mb-2 block text-sm font-medium text-gray-700">
             Search Students
         </label>
 
@@ -17,41 +25,62 @@
             type="search"
             id="student-search"
             placeholder="Search by student name..."
+            class="w-full rounded-md border border-gray-300 bg-white px-3 py-2 shadow-sm focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-200"
         >
 
     </div>
 
     <!-- Student Table -->
-    <table>
-        <thead>
-            <tr>
-                <th>ID</th>
-                <th>Name</th>
-                <th>Email</th>
-                <th>Phone</th>
-                <th>Actions</th>
-            </tr>
-        </thead>
+    <div class="overflow-x-auto rounded-lg border border-gray-200 bg-white shadow-sm">
 
-        <tbody id="student-results">
-            <tr>
-                <td colspan="5">Loading students...</td>
-            </tr>
-        </tbody>
-    </table>
+        <table class="w-full min-w-[650px] text-left text-sm text-gray-700">
+
+            <thead class="bg-gray-100 text-xs uppercase text-gray-600">
+                <tr>
+                    <th class="px-4 py-3">ID</th>
+                    <th class="px-4 py-3">Name</th>
+                    <th class="px-4 py-3">Email</th>
+                    <th class="px-4 py-3">Phone</th>
+                    <th class="px-4 py-3">Actions</th>
+                </tr>
+            </thead>
+
+            <tbody id="student-results" class="divide-y divide-gray-200">
+
+                <tr>
+                    <td colspan="5" class="px-4 py-6 text-center text-gray-500">
+                        Loading students...
+                    </td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
 
     <!-- Pagination -->
-    <div style="margin-top: 20px;">
+    <div class="mt-6 flex flex-wrap items-center justify-center gap-4">
 
-        <button type="button" id="previous-page" disabled>
+        <button
+            type="button"
+            id="previous-page"
+            disabled
+            class="rounded-md bg-gray-200 px-4 py-2 text-gray-700 hover:bg-gray-300 disabled:cursor-not-allowed disabled:opacity-50"
+        >
             Previous
         </button>
 
-        <span id="page-info" style="margin: 0 10px;">
+        <span id="page-info" class="text-sm font-medium text-gray-700">
             Page 1
         </span>
 
-        <button type="button" id="next-page" disabled>
+        <button
+            type="button"
+            id="next-page"
+            disabled
+            class="rounded-md bg-blue-600 px-4 py-2 text-white hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-50"
+        >
             Next
         </button>
 
@@ -123,7 +152,7 @@
 
                     studentResults.innerHTML = `
                         <tr>
-                            <td colspan="5">
+                            <td colspan="5" class="px-4 py-6 text-center text-red-600">
                                 Unable to load students. Please try again.
                             </td>
                         </tr>
@@ -140,7 +169,9 @@
 
                     studentResults.innerHTML = `
                         <tr>
-                            <td colspan="5">No students found.</td>
+                            <td colspan="5" class="px-4 py-6 text-center text-gray-500">
+                                No students found.
+                            </td>
                         </tr>
                     `;
 
@@ -159,22 +190,35 @@
 
                 const row = document.createElement('tr');
 
+                row.className = 'hover:bg-gray-50';
+
                 const csrfToken = document.querySelector(
                     'meta[name="csrf-token"]'
                 )?.getAttribute('content');
 
                 row.innerHTML = `
-                    <td>${student.id}</td>
-                    <td></td>
-                    <td></td>
-                    <td></td>
-                    <td>
-                        <a href="/students/${student.id}">View</a>
+                    <td class="px-4 py-3">${student.id}</td>
 
-                        <a href="/students/${student.id}/edit">Edit</a>
+                    <td class="px-4 py-3 font-medium text-gray-900"></td>
+
+                    <td class="px-4 py-3"></td>
+
+                    <td class="px-4 py-3"></td>
+
+                    <td class="px-4 py-3 whitespace-nowrap">
+                        <a href="/students/${student.id}"
+                           class="mr-2 text-blue-600 hover:underline">
+                            View
+                        </a>
+
+                        <a href="/students/${student.id}/edit"
+                           class="mr-2 text-green-600 hover:underline">
+                            Edit
+                        </a>
 
                         <form action="/students/${student.id}"
                               method="POST"
+                              class="inline-block"
                               onsubmit="return confirm('Are you sure you want to delete this student?')">
 
                             <input type="hidden" name="_token"
@@ -183,7 +227,8 @@
                             <input type="hidden" name="_method"
                                    value="DELETE">
 
-                            <button type="submit">
+                            <button type="submit"
+                                    class="text-red-600 hover:underline">
                                 Delete
                             </button>
                         </form>
